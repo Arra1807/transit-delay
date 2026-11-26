@@ -1,8 +1,5 @@
 
 truncate transit_delay;
-
-drop view target;
-
 drop table transit_delay;
 
 select * from transit_delay;
