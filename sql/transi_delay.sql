@@ -13,7 +13,7 @@ where schedule_relationship <> 'SCHEDULED';
 drop view if exists target;
 
 CREATE VIEW target AS
-SELECT DISTINCT ON (trip_id, start_date, stop_sequence)
+SELECT DISTINCT on (trip_id, start_date, stop_sequence)
 	trip_id, start_date, stop_sequence, stop_id, schedule_relationship, route_id, arrival_delay as actual_delay
 from transit_delay
 where arrival_delay IS NOT NULL and arrival_delay between -600 and 3600
