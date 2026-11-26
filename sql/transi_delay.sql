@@ -12,11 +12,12 @@ where schedule_relationship <> 'SCHEDULED';
 
 drop view if exists target;
 
-CREATE VIEW target AS
+CREATE MATERIALIZED VIEW target AS
 SELECT DISTINCT on (trip_id, start_date, stop_sequence)
 	trip_id, start_date, stop_sequence, stop_id, schedule_relationship, route_id, arrival_delay as actual_delay
 from transit_delay
-where arrival_delay IS NOT NULL and arrival_delay between -600 and 3600
+where arrival_delay between -600 and 3600
+and fetched_at between '2026-11-10' and '2026-11-13'
 order by trip_id, start_date, stop_sequence, fetched_at DESC;
 
 select * from target
