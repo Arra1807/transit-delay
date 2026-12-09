@@ -2,3 +2,4 @@ gtfs-realtime-bindings
 mysql-connector-python
 python-dotenv
 requests
+pandas
