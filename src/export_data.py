@@ -16,7 +16,7 @@ def get_engine():
 def load_target(engine) -> pd.DataFrame:
     query = """
         SELECT *
-        FROM target
+        FROM target 
     """
     df = pd.read_sql(query, engine)
     return df
@@ -26,10 +26,10 @@ def clean_types(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
 
     # Tomme strenger blir til NaN, for å unngå feil i senere steg
-    df = df.replace(" ", pd.NA)
+    df = df.replace("", pd.NA)
 
     #Datokolonner til datetime. Ugyldige datoer blir til NaT, for å unngå feil i senere steg
-    df["start_date"] = pd.to_datetime(df["feed_timestamp"], format="%Y%m%d", errors="coerce")
+    df["start_date"] = pd.to_datetime(df["start_date"], format="%Y%m%d", errors="coerce")
 
     #Heltallskolonner til int. Ugyldige verdier blir til NaN, for å unngå feil i senere steg
     df["stop_sequence"] = df["stop_sequence"].astype("Int16")
@@ -43,7 +43,7 @@ def clean_types(df: pd.DataFrame) -> pd.DataFrame:
 def check_data(df: pd.DataFrame) -> None:
     problems = []
 
-    key = ["trip_id", "stop_id", "stop_sequence"]
+    key = ["trip_id", "start_date", "stop_sequence"]
     n_duplicates = df.duplicated(subset=key).sum()
     if n_duplicates > 0:
         problems.append(f"{n_duplicates} duplikater på {key}")
@@ -56,6 +56,7 @@ def check_data(df: pd.DataFrame) -> None:
     out_of_range = (~df["actual_delay"].between(-600, 3600)).sum()
     if out_of_range > 0:
         problems.append(f"{out_of_range} rader med actual_delay utenfor [-600, 3600]")
+
 
     if problems:
         raise ValueError("Datasjekk feilet:\n" + "\n".join(problems))
